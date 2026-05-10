@@ -6,7 +6,7 @@ const router = createRouter({
   routes: [
     { path: "/", redirect: "/projects" },
     { path: "/login", component: () => import("@/views/LoginView.vue") },
-    { path: "/login", component: () => import("@/views/RegisterView.vue") },
+    { path: "/register", component: () => import("@/views/RegisterView.vue") },
     {
       path: "/projects",
       component: () => import("@/views/ProjectListView.vue"),
@@ -14,7 +14,7 @@ const router = createRouter({
     },
     {
         path:'/projects/:id/board',
-        component: () => import('@/views/BoardView.vue')
+        component: () => import('@/views/BoardView.vue'),
         meta:{requiresAuth:true}
     }
   ],

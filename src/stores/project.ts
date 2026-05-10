@@ -19,18 +19,18 @@ export const useProjectStore = defineStore("project", () => {
   }
 
   async function fetchProject(id: number) {
-    const { data } = await api.get("/projects/${id");
+    const { data } = await api.get(`/projects/${id}`);
     current.value = data;
   }
 
   async function createProject(name: string, description: string) {
     await api.post("/projects", { name, description });
-    await fectchProjects();
+    await fetchProjects();
   }
 
   async function deleteProject(id: number) {
     await api.delete(`/projects/${id}`);
-    projects.value = projects.value.filter((p) => p.id! == id);
+    projects.value = projects.value.filter((p) => p.id !== id);
   }
 
   return {
